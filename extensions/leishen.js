@@ -855,7 +855,12 @@
           gl.disable(gl.SCISSOR_TEST);
           gl.disable(gl.STENCIL_TEST);
           gl.disable(gl.DEPTH_TEST);
-          gl.disable(gl.BLEND);
+          // ★ 混合必须还原成 scratch-render 的常驻状态，绝不能 disable：
+          //   RenderWebGL 只在构造时 enable(BLEND)+blendFunc(ONE, ONE_MINUS_SRC_ALPHA)
+          //   一次，之后每帧绘制角色都依赖这个状态。关掉后预乘透明的像素会原样写入
+          //   （透明处 RGB=0），角色抗锯齿边缘和半透明部分就会变成黑边。
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           return originalDraw.apply(this, arguments);
         }
 
@@ -1153,6 +1158,10 @@
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, null);
       gl.useProgram(null);
+      // 管线全程关闭了混合，结束时必须把 scratch-render 依赖的常驻混合状态还原，
+      // 否则下一帧角色会以未混合状态绘制 → 边缘/半透明处出现黑边。
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     }
 
     _passBlit(src, dst) {
