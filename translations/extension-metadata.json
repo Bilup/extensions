@@ -1,5 +1,7 @@
 {
     "zh-cn": {
+        "wanjqTts@name": "文本朗读拓展",
+        "wanjqTts@description": "Scratch自带的朗读扩展不能用，那我自己手搓一个！",
         "colortools@name": "颜色工具集",
         "colortools@description": "超多关于颜色的工具喵，有混合颜色，反色，互补色，转换格式等超好用的工具喵",
         "easyblock@name": "便利积木+",
@@ -22,6 +24,8 @@
         "kmsinputer@description":"0.2工作室出品的输入框扩展"
     },
     "zh-tw": {
+        "wanjqTts@name": "文本朗讀拓展",
+        "wanjqTts@description": "Scratch內建的朗讀擴展不能用，那我自己手搓一個！",
         "colortools@name": "顏色工具集",
         "colortools@description": "超多關於顏色的工具喵，有混合顏色、反色、互補色、轉換格式等超好用的工具喵",
         "easyblock@name": "便利積木+",

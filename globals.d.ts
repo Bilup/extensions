@@ -3,6 +3,13 @@
  * Defines extra APIs that exist in real web browsers but that are missing from TypeScript's default types.
  */
 
+interface Window {
+  /**
+   * AudioContext but available in older Safari.
+   */
+  webkitAudioContext?: typeof AudioContext;
+}
+
 interface Element {
   /**
    * requestFullscreen() but available in Safari.
