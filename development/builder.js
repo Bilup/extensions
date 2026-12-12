@@ -382,7 +382,7 @@ class HomepageFile extends BuildFile {
   }
 
   getRunExtensionURL(extensionSlug) {
-    return `https://editor.bilup.org/editor?extension=${this.getFullExtensionURL(
+    return `https://com.biliup.org/editor?extension=${this.getFullExtensionURL(
       extensionSlug
     )}`;
   }
@@ -393,7 +393,7 @@ class HomepageFile extends BuildFile {
    */
   getRunSampleURL(sampleFile) {
     const path = encodeURIComponent(`samples/${sampleFile.getSlug()}`);
-    return `https://editor.bilup.org/editor?project_url=${this.host}${path}`;
+    return `https://com.biliup.org/editor?project_url=${this.host}${path}`;
   }
 
   read() {
